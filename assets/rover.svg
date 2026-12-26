@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="212" viewBox="0 0 1120 212" role="img" aria-labelledby="title desc">
+  <title id="title">Shrinkraln · 嵌入式软件与移动机器人</title>
+  <desc id="desc">四轮麦克纳姆小车绕开障碍物，沿虚线前往目标点的路径规划示意图。</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".4">
+      <stop stop-color="#0b192a"/><stop offset="1" stop-color="#102f40"/>
+    </linearGradient>
+    <radialGradient id="scan">
+      <stop stop-color="#39e3e4" stop-opacity=".25"/><stop offset="1" stop-color="#39e3e4" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#5898b1" opacity=".23"/>
+      <circle r="1.6" fill="#729fb1" opacity=".42"/>
+    </pattern>
+    <linearGradient id="veil">
+      <stop stop-color="#0b192a"/><stop offset=".34" stop-color="#0c1c2e" stop-opacity=".94"/><stop offset=".57" stop-color="#0d2131" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#1b3849"/><path d="M0 8 8 0" stroke="#3f6479" stroke-width="1.5"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1120" height="212" rx="18"/></clipPath>
+    <g id="wheel" stroke="#8cbccc" stroke-width="1.5">
+      <rect x="-7" y="-16" width="14" height="32" rx="4" fill="#081724"/>
+      <path d="m-5-13 10 6m-10 1 10 6m-10 1 10 6m-10 1 10 6" stroke-width="3"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1120" height="212" fill="url(#sky)"/>
+    <rect width="1120" height="212" fill="url(#grid)"/>
+    <rect width="1120" height="212" fill="url(#veil)"/>
+    <g fill="url(#hatch)" stroke="#62849a" stroke-width="1.5">
+      <path d="M576-2V64H672V32H704V-2Z"/>
+      <path d="M864 214V128H928V160H992V214Z"/>
+      <path d="M1088 96H1122V214H1056V160H1088Z"/>
+    </g>
+    <circle cx="756" cy="130" r="164" fill="url(#scan)"/>
+    <g fill="none" stroke="#68dfea">
+      <circle cx="756" cy="130" r="70" opacity=".48" stroke-dasharray="2 6"/>
+      <circle cx="756" cy="130" r="94" opacity=".25"/>
+      <path d="M756 130 672 64M756 130 704 30M756 130 865 129M756 130 864 192" opacity=".23"/>
+      <path d="M605 66H673V34H706V4M862 200V126H920" stroke="#91e6ed" stroke-width="3.6" stroke-linecap="round" stroke-dasharray=".2 9"/>
+    </g>
+    <!-- The solid trace ends at the rover. The dashed line is the planned route. -->
+    <g fill="none" stroke="#66e5db" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M499 165H588L623 130H756"/>
+      <circle cx="499" cy="165" r="7" fill="#0e2636"/>
+      <path d="M790 111 871 64H1024" stroke-dasharray="9 9"/>
+      <path d="m936 57 10 7-10 7"/>
+    </g>
+    <g transform="translate(756 130) rotate(60)">
+      <rect x="-29" y="-41" width="58" height="88" rx="11" fill="#061421" opacity=".85"/>
+      <rect x="-25" y="-43" width="50" height="86" rx="9" fill="#d9f4f8" stroke="#e6fdff" stroke-width="2"/>
+      <rect x="-19" y="-34" width="38" height="66" rx="5" fill="#23627a"/>
+      <path d="M-12-39H12" stroke="#1ab6b2" stroke-width="4" stroke-linecap="round"/>
+      <use xlink:href="#wheel" x="-31" y="-24"/>
+      <use xlink:href="#wheel" x="-31" y="-24" transform="scale(-1 1)"/>
+      <use xlink:href="#wheel" x="-31" y="-24" transform="scale(1 -1)"/>
+      <use xlink:href="#wheel" x="-31" y="-24" transform="scale(-1 -1)"/>
+      <circle cy="-4" r="17" fill="#102737" stroke="#95e4e3" stroke-width="2"/>
+      <circle cy="-4" r="11" fill="#325668" stroke="#a2d6df" stroke-width="1.5"/>
+      <circle cy="-4" r="4.5" fill="#59fff1"/>
+      <path d="M-10 20H10M-10 25H10" stroke="#a9dae3" stroke-width="2"/>
+      <path d="m-8-52 8-10 8 10" stroke="#6ceade" fill="none" stroke-width="3"/>
+    </g>
+    <g transform="translate(1024 64)" fill="#ffc878">
+      <circle r="25" opacity=".12"/><circle r="16" stroke="#ffc878" stroke-width="2" fill="#173342"/>
+      <circle r="6.5"/><path d="M0-25V-13M0 13V25M-25 0H-13M13 0H25" stroke="#ffc878" stroke-width="2"/>
+      <text y="52" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="16">(1.2, 1.0)</text>
+    </g>
+    <g transform="translate(54 54)">
+      <path fill="#6ddedb" d="M22 0h11v22H22ZM0 22h11v11H0Zm44 0h11v11H44ZM22 33h11v11H22ZM0 44h22v11H0Zm33 0h22v11H33Z"/>
+      <text x="76" y="53" fill="#f0f8ff" font-family="Inter,Arial,Helvetica,sans-serif" font-size="70" font-weight="700" letter-spacing="-2">Shrinkraln</text>
+      <text x="0" y="105" fill="#acdae2" font-family="system-ui,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="25" font-weight="500" letter-spacing="3">嵌入式软件 · 移动机器人</text>
+    </g>
+  </g>
+</svg>
