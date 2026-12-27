@@ -5,34 +5,24 @@
 
 ### 今晚的工作台
 
-**[四轮麦克纳姆小车](https://github.com/Shrinkraln/Yahboom_Rover/tree/main/Yahboom_S3_Rover)**　[轮速控制](https://github.com/Shrinkraln/Yahboom_Rover/blob/main/Yahboom_S3_Rover/main/drive.c) · [雷达建图](https://github.com/Shrinkraln/Yahboom_Rover/blob/main/Yahboom_S3_Rover/docs/MAPPING.md)  
-我用 ESP32-S3 控制四个车轮，电脑端用 ROS 2 建图和规划路线。实车还在调试，没接开发板也可以跑模拟演示。
+**[四轮麦克纳姆小车](https://github.com/Shrinkraln/Yahboom_Rover/tree/main/Yahboom_S3_Rover)**　[轮速控制](https://github.com/Shrinkraln/Yahboom_Rover/blob/main/Yahboom_S3_Rover/main/drive.c) · [雷达建图](https://github.com/Shrinkraln/Yahboom_Rover/blob/main/Yahboom_S3_Rover/docs/MAPPING.md) · [导航模拟](https://github.com/Shrinkraln/Yahboom_Rover/blob/main/Yahboom_S3_Rover/docs/NAVIGATION.md)  
+我用 ESP32-S3 控制四个车轮，电脑端用 ROS 2 建图。实车还在调试，我先在雷达地图上模拟[坐标任务](https://github.com/Shrinkraln/Yahboom_Rover/blob/main/Yahboom_S3_Rover/host/mission.py)。下图用虚线标出规划路线，小车绕过路障，在方格旗前停下。
 
-**[9 串锂电池管理系统](https://github.com/Shrinkraln/bms_learning)**　[任务调度](https://github.com/Shrinkraln/bms_learning/blob/main/bms_9s_f103/bms_9s_f103/App/Src/bms_app.c) · [Qt 上位机](https://github.com/Shrinkraln/bms_learning/tree/main/BmsHostApp)  
-STM32F103 通过 I²C 读取电芯数据，FreeRTOS 调度采样和保护任务。电脑端从 CAN 报文里解析出每节电芯的电压。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/rover-night.svg">
+  <img width="100%" src="./assets/rover-day.svg" alt="导航示意。小车沿虚线绕过两道路障，走过的路线变为实线，到达方格旗后停车。">
+</picture>
+
+**[9 串锂电池管理系统](https://github.com/Shrinkraln/bms_learning)**　[采样任务](https://github.com/Shrinkraln/bms_learning/blob/main/bms_9s_f103/bms_9s_f103/App/Src/bms_app.c) · [CAN 组帧](https://github.com/Shrinkraln/bms_learning/blob/main/bms_9s_f103/bms_9s_f103/App/Src/can_cmd.c) · [Qt 上位机](https://github.com/Shrinkraln/bms_learning/tree/main/BmsHostApp)  
+STM32F103 通过 I²C 读取 BQ76940 采集的电压，再分三帧发给上位机。前两帧各带 4 节电压，第 9 节放在状态帧里。动画按这个顺序点亮电压柱，柱高仅作示意。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/battery-night.svg">
+  <img width="100%" src="./assets/battery-day.svg" alt="9S BMS 流程示意。采样后，Qt 上位机从 0x110、0x111 和 0x120 三帧依次更新第 1 至 4 节、第 5 至 8 节和第 9 节电压。">
+</picture>
 
 **[micro-ROS 通信实验](https://github.com/Shrinkraln/microROS_esp32s3_setup)**　[消息定义](https://github.com/Shrinkraln/microROS_esp32s3_setup/tree/master/tracing_msgs/msg) · [搭建步骤](https://github.com/Shrinkraln/microROS_esp32s3_setup/blob/master/TIMELINE.md)  
-电脑发出一条指令，怎么知道开发板收到了？我给消息加上序号和校验值，让 ESP32-S3 回传确认信息，用来查丢包和重复包。
-
-### 随手记
-
-<details open>
-<summary><strong>01　同一个坐标，转圈和拍照应该停在同一个位置吗？</strong></summary>
-
-转圈时，坐标指定车心位置，转动前要检查四周的空间。拍照时，坐标指定被摄物，小车得留出拍摄距离。
-
-[查看任务解析](https://github.com/Shrinkraln/Yahboom_Rover/blob/main/Yahboom_S3_Rover/host/mission.py) · [在电脑上模拟](https://github.com/Shrinkraln/Yahboom_Rover/blob/main/Yahboom_S3_Rover/docs/NAVIGATION.md)
-
-</details>
-
-<details>
-<summary><strong>02　电池静置后，为什么还要再算一次电量？</strong></summary>
-
-电流采样的微小偏差会随积分时间累积。电池充分静置后，固件用开路电压查表，给电量估算提供一个校准点。
-
-[查看 SOC 状态机](https://github.com/Shrinkraln/bms_learning/blob/main/bms_9s_f103/bms_9s_f103/App/Src/soc_ocv.c) · [查看保护逻辑](https://github.com/Shrinkraln/bms_learning/blob/main/bms_9s_f103/bms_9s_f103/App/Src/protection.c)
-
-</details>
+我给每条指令加上序号和校验值，让 ESP32-S3 回传确认消息。对照电脑端的收发记录，就能查出哪些消息漏了、哪些收了两次。
 
 ---
 
