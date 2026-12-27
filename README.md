@@ -1,31 +1,39 @@
-![Shrinkraln · 深夜工位](./assets/cover.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/bench-night.svg">
+  <img width="100%" src="./assets/bench-day.svg" alt="Shrinkraln 的深夜工位。小车沿桌面往返，示波器滚动显示方波，橘猫在旁边打盹。">
+</picture>
 
-### <img src="./assets/cup.svg" width="24" height="24" align="absmiddle" alt=""> 今晚的工作台
+### 今晚的工作台
 
-[四轮小车](https://github.com/Shrinkraln/Yahboom_Rover/tree/main/Yahboom_S3_Rover)　·　[9 串 BMS](https://github.com/Shrinkraln/bms_learning)　·　[技术博客](https://shrinkraln.github.io/blog/)
+**[四轮麦克纳姆小车](https://github.com/Shrinkraln/Yahboom_Rover/tree/main/Yahboom_S3_Rover)**　[轮速控制](https://github.com/Shrinkraln/Yahboom_Rover/blob/main/Yahboom_S3_Rover/main/drive.c) · [雷达建图](https://github.com/Shrinkraln/Yahboom_Rover/blob/main/Yahboom_S3_Rover/docs/MAPPING.md)  
+我用 ESP32-S3 控制四个车轮，电脑端用 ROS 2 建图和规划路线。实车还在调试，没接开发板也可以跑模拟演示。
+
+**[9 串锂电池管理系统](https://github.com/Shrinkraln/bms_learning)**　[任务调度](https://github.com/Shrinkraln/bms_learning/blob/main/bms_9s_f103/bms_9s_f103/App/Src/bms_app.c) · [Qt 上位机](https://github.com/Shrinkraln/bms_learning/tree/main/BmsHostApp)  
+STM32F103 通过 I²C 读取电芯数据，FreeRTOS 调度采样和保护任务。电脑端从 CAN 报文里解析出每节电芯的电压。
+
+**[micro-ROS 通信实验](https://github.com/Shrinkraln/microROS_esp32s3_setup)**　[消息定义](https://github.com/Shrinkraln/microROS_esp32s3_setup/tree/master/tracing_msgs/msg) · [搭建步骤](https://github.com/Shrinkraln/microROS_esp32s3_setup/blob/master/TIMELINE.md)  
+电脑发出一条指令，怎么知道开发板收到了？我给消息加上序号和校验值，让 ESP32-S3 回传确认信息，用来查丢包和重复包。
+
+### 随手记
 
 <details open>
-<summary><strong>01　小车突然停了，为什么先查左后轮 M2？</strong></summary>
+<summary><strong>01　同一个坐标，转圈和拍照应该停在同一个位置吗？</strong></summary>
 
-触发保护的那一帧，四个轮子的编码器增量全是 `0`。但最先报错的是左后轮 M2。它的目标轮速为 `-80 mm/s`，反馈偏低持续了 `410 ms`，超过了 `400 ms` 的保护阈值。
+转圈时，坐标指定车心位置，转动前要检查四周的空间。拍照时，坐标指定被摄物，小车得留出拍摄距离。
 
-**还在排查。** 一帧全零，不能说明四个轮子都卡住了。新版日志会逐轮统计最近 40 个控制周期里有多少次编码器增量非零。复测时还要对照车轮的实际转动，分清是 M2 没转，还是转了却没读到脉冲。
-
-[实车记录](https://github.com/Shrinkraln/Yahboom_Rover/blob/4747171898f862da15f3589d5d94b6d5e84fcc36/HANDOFF.md?plain=1#L69-L70) · [四轮反馈分析](https://github.com/Shrinkraln/Yahboom_Rover/blob/4747171898f862da15f3589d5d94b6d5e84fcc36/Yahboom_S3_Rover/wheel_wifi_log.py#L68-L87)
+[查看任务解析](https://github.com/Shrinkraln/Yahboom_Rover/blob/main/Yahboom_S3_Rover/host/mission.py) · [在电脑上模拟](https://github.com/Shrinkraln/Yahboom_Rover/blob/main/Yahboom_S3_Rover/docs/NAVIGATION.md)
 
 </details>
 
 <details>
-<summary><strong>02　BMS 上位机里，为什么只有前四节电芯的电压一闪就没了？</strong></summary>
+<summary><strong>02　电池静置后，为什么还要再算一次电量？</strong></summary>
 
-复位后，C1 到 C4 的电压短暂显示正常，随后都变成了 `---`。这四个读数都在 CAN 帧 `0x110` 里。PCAN-USB 分批交付数据时，旧版上位机只保留最后一批，先到的 `0x110` 就在界面刷新前被覆盖了。
+电流采样的微小偏差会随积分时间累积。电池充分静置后，固件用开路电压查表，给电量估算提供一个校准点。
 
-**已修改接收逻辑。** 上位机现在把 `30 ms` 刷新周期内收到的各批数据追加到同一个缓冲区，再一起解码。
-
-[问题复盘](https://github.com/Shrinkraln/bms_learning/blob/403839dcf43e21e08d707546ebbc737e4daac144/DEVELOPMENT_LOG.md?plain=1#L433-L448) · [接收代码](https://github.com/Shrinkraln/bms_learning/blob/403839dcf43e21e08d707546ebbc737e4daac144/BmsHostApp/model/BmsDataModel.cpp#L5-L40)
+[查看 SOC 状态机](https://github.com/Shrinkraln/bms_learning/blob/main/bms_9s_f103/bms_9s_f103/App/Src/soc_ocv.c) · [查看保护逻辑](https://github.com/Shrinkraln/bms_learning/blob/main/bms_9s_f103/bms_9s_f103/App/Src/protection.c)
 
 </details>
 
 ---
 
-<img src="./assets/notes.svg" width="24" height="24" align="absmiddle" alt=""> **手边的笔记**　[直流电机](https://shrinkraln.github.io/blog/blog/stm32/06-4/) · [编码器](https://shrinkraln.github.io/blog/blog/stm32/06-6/) · [I²C](https://shrinkraln.github.io/blog/blog/stm32/010-1/) · [DMA](https://shrinkraln.github.io/blog/blog/stm32/08-1/)
+**[技术博客](https://shrinkraln.github.io/blog/)**　[直流电机](https://shrinkraln.github.io/blog/blog/stm32/06-4/) · [编码器](https://shrinkraln.github.io/blog/blog/stm32/06-6/) · [I²C](https://shrinkraln.github.io/blog/blog/stm32/010-1/) · [DMA](https://shrinkraln.github.io/blog/blog/stm32/08-1/)
